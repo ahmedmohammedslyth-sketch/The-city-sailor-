@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0077B6">
+    <title>مدينة البحار - تسجيل الدخول</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- واجهة تسجيل الدخول -->
+    <div class="auth-container" id="login-container">
+        <div class="auth-header">
+            <img src="assets/logo.png" alt="شعار مدينة البحار">
+            <h2>مرحباً بعودتك</h2>
+            <p>سجل الدخول للوصول إلى حسابك</p>
+        </div>
+        
+        <form class="auth-form" id="login-form">
+            <div class="form-group">
+                <label for="login-email">البريد الإلكتروني</label>
+                <input type="email" class="form-input" id="login-email" placeholder="أدخل بريدك الإلكتروني" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="login-password">كلمة المرور</label>
+                <div class="password-toggle">
+                    <input type="password" class="form-input" id="login-password" placeholder="أدخل كلمة المرور" required>
+                    <span class="toggle-icon" id="login-toggle"><i class="far fa-eye"></i></span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="form-button">تسجيل الدخول</button>
+            </div>
+        </form>
+        
+        <div class="auth-switch">
+            ليس لديك حساب؟ <span class="auth-link" id="show-register">إنشاء حساب جديد</span>
+        </div>
+        
+        <div class="divider">
+            <span></span>
+            <p>أو</p>
+            <span></span>
+        </div>
+        
+        <div class="social-login">
+            <a href="#" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn google"><i class="fab fa-google"></i></a>
+            <a href="#" class="social-btn twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+    
+    <!-- واجهة إنشاء حساب -->
+    <div class="auth-container" id="register-container" style="display: none;">
+        <div class="auth-header">
+            <img src="assets/logo.png" alt="شعار مدينة البحار">
+            <h2>إنشاء حساب جديد</h2>
+            <p>انضم إلى عائلة مدينة البحار</p>
+        </div>
+        
+        <form class="auth-form" id="register-form">
+            <div class="form-group">
+                <label for="register-name">الاسم الكامل</label>
+                <input type="text" class="form-input" id="register-name" placeholder="أدخل اسمك الكامل" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="register-email">البريد الإلكتروني</label>
+                <input type="email" class="form-input" id="register-email" placeholder="أدخل بريدك الإلكتروني" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="register-phone">رقم الهاتف</label>
+                <input type="tel" class="form-input" id="register-phone" placeholder="أدخل رقم هاتفك" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="register-password">كلمة المرور</label>
+                <div class="password-toggle">
+                    <input type="password" class="form-input" id="register-password" placeholder="أنشئ كلمة مرور قوية" required>
+                    <span class="toggle-icon" id="register-toggle"><i class="far fa-eye"></i></span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="register-confirm">تأكيد كلمة المرور</label>
+                <div class="password-toggle">
+                    <input type="password" class="form-input" id="register-confirm" placeholder="أعد إدخال كلمة المرور" required>
+                    <span class="toggle-icon" id="confirm-toggle"><i class="far fa-eye"></i></span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="form-button">إنشاء حساب</button>
+            </div>
+        </form>
+        
+        <div class="auth-switch">
+            لديك حساب بالفعل؟ <span class="auth-link" id="show-login">تسجيل الدخول</span>
+        </div>
+    </div>
+    
+    <!-- تطبيق المستخدم -->
+    <div class="user-app" id="user-app">
+        <!-- القائمة الجانبية العلوية -->
+        <div class="top-nav">
+            <div class="nav-brand">
+                <img src="assets/logo.png" alt="شعار مدينة البحار">
+                <span>مدينة البحار</span>
+            </div>
+            <div class="nav-items">
+                <div class="nav-item" data-page="main">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </div>
+                <div class="nav-item" data-page="menu">
+                    <i class="fas fa-utensils"></i>
+                    <span>قائمة الطعام</span>
+                </div>
+                <div class="nav-item" data-page="orders">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>طلباتي</span>
+                </div>
+                <div class="nav-item" data-page="account">
+                    <i class="fas fa-user"></i>
+                    <span>حسابي</span>
+                </div>
+            </div>
+            <div class="user-menu">
+                <div class="user-info">
+                    <img src="assets/user-avatar.png" alt="صورة المستخدم">
+                    <span id="user-display-name">أحمد</span>
+                </div>
+                <button id="logout-user"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+            </div>
+        </div>
+        
+        <div class="user-header">
+            <div class="greeting">
+                <i class="fas fa-moon"></i>
+                <span id="greeting-text">مساء الخير</span>
+            </div>
+            <div class="user-name" id="user-full-name">أحمد</div>
+            
+            <div class="offer-banner">
+                <i class="fas fa-gift"></i>
+                <span id="current-offer">العرض الأسبوعي: خصم 20% على جميع الأصناف</span>
+            </div>
+        </div>
+        
+        <div class="container">
+            <!-- المحتوى الرئيسي -->
+            <div class="content-section active" id="main-section">
+                <button class="back-button" onclick="showSection('main')"><i class="fas fa-arrow-right"></i> العودة</button>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-truck"></i>
+                        توصيل مجاني!
+                    </div>
+                    <div class="card-content">احصل على توصيل مجاني للطلبات فوق 50 ريال</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-wallet"></i>
+                        حسابي
+                    </div>
+                    <div class="card-content card-large"><span id="user-balance">45</span> ريال</div>
+                    <div class="card-description">رصيدك الحالي في تطبيق مدينة البحار</div>
+                    <button class="btn btn-primary" style="margin-top: 15px;" id="show-payment">شحن الرصيد</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-fire"></i>
+                        طعم لا يقاوم!
+                    </div>
+                    <div class="card-content">مدينة البحار.. أطيب المأكولات البحرية والفلافل في اليمن!</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-concierge-bell"></i>
+                        خدماتنا
+                    </div>
+                    
+                    <div class="services-grid">
+                        <div class="service-item" data-service="delivery">
+                            <div class="service-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="service-name">طلب سريع</div>
+                        </div>
+                        <div class="service-item" data-service="pickup">
+                            <div class="service-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div class="service-name">استلام من المحل</div>
+                        </div>
+                        <div class="service-item" data-service="offers">
+                            <div class="service-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="service-name">عروض حصرية</div>
+                        </div>
+                        <div class="service-item" data-service="coupons">
+                            <div class="service-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="service-name">كوبونات خصم</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-shopping-bag"></i>
+                        طلباتي الأخيرة
+                    </div>
+                    <div class="card-content">سمك مشوي + أرز بحري</div>
+                    <div class="card-description">تم التوصيل قبل 3 أيام</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-credit-card"></i>
+                        طرق الدفع
+                    </div>
+                    <div class="card-content">الدفع نقداً عند الاستلام</div>
+                    <div class="card-content">الدفع الإلكتروني</div>
+                </div>
+            </div>
+            
+            <!-- قسم قائمة الطعام -->
+            <div class="content-section" id="menu-section">
+                <button class="back-button" onclick="showSection('main')"><i class="fas fa-arrow-right"></i> العودة</button>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-utensils"></i>
+                        قائمة الطعام
+                    </div>
+                    
+                    <div class="category-tabs">
+                        <button class="category-tab active" data-category="all">الكل</button>
+                        <button class="category-tab" data-category="seafood">أسماك مدينة البحار</button>
+                        <button class="category-tab" data-category="falafel">فلافل مدينة البحار</button>
+                        <button class="category-tab" data-category="cafeteria">كفتيريا مدينة البحار</button>
+                    </div>
+                    
+                    <div class="menu-items">
+                        <!-- سيتم ملء هذا القسم عبر الجافاسكريبت -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم الطلبات -->
+            <div class="content-section" id="orders-section">
+                <button class="back-button" onclick="showSection('main')"><i class="fas fa-arrow-right"></i> العودة</button>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-shopping-bag"></i>
+                        طلباتي
+                    </div>
+                    
+                    <div class="order-list">
+                        <!-- سيتم ملء هذا القسم عبر الجافاسكريبت -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم الحساب -->
+            <div class="content-section" id="account-section">
+                <button class="back-button" onclick="showSection('main')"><i class="fas fa-arrow-right"></i> العودة</button>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-user"></i>
+                        حسابي
+                    </div>
+                    
+                    <div class="card-content">
+                        <p><strong>الاسم:</strong> <span id="account-name">أحمد</span></p>
+                        <p><strong>البريد الإلكتروني:</strong> <span id="account-email">ahmed@example.com</span></p>
+                        <p><strong>رقم الهاتف:</strong> <span id="account-phone">0551234567</span></p>
+                    </div>
+                    
+                    <div class="card-content card-large" style="margin-top: 20px;">
+                        <span id="account-balance">45</span> ريال
+                    </div>
+                    <div class="card-description">رصيدك الحالي</div>
+                    
+                    <button class="btn btn-primary" style="margin-top: 15px;" id="edit-profile">تعديل الملف الشخصي</button>
+                    <button class="btn btn-primary" style="margin-top: 10px;" id="charge-account">شحن الرصيد</button>
+                    <button class="btn" style="margin-top: 10px; background: #f5f5f5; color: #333;" id="logout-account">تسجيل الخروج</button>
+                </div>
+            </div>
+            
+            <!-- قسم شحن الرصيد -->
+            <div class="content-section" id="payment-section">
+                <button class="back-button" onclick="showSection('account')"><i class="fas fa-arrow-right"></i> العودة</button>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-credit-card"></i>
+                        شحن الرصيد
+                    </div>
+                    
+                    <form class="payment-form" id="payment-form">
+                        <div class="form-group">
+                            <label for="payment-amount">المبلغ</label>
+                            <input type="number" class="form-input" id="payment-amount" placeholder="أدخل المبلغ المراد شحنه" required min="1000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="payment-method">طريقة الدفع</label>
+                            <select class="form-input" id="payment-method" required>
+                                <option value="">اختر طريقة الدفع</option>
+                                <option value="gib">محفظة جيب</option>
+                                <option value="jawaly">محفظة جوالي</option>
+                                <option value="fuloos">محفظة فلوسك</option>
+                                <option value="onecash">محفظة ون كاش</option>
+                                <option value="mywallet">محفظة محفظتي</option>
+                                <option value="cash">محفظة كاش</option>
+                                <option value="amfuloos">محفظة ام فلوس</option>
+                                <option value="kareemy">حساب الكريمي</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="wallet-number">رقم المحفظة</label>
+                            <input type="text" class="form-input" id="wallet-number" placeholder="أدخل رقم محفظتك" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="transaction-code">كود العملية</label>
+                            <input type="text" class="form-input" id="transaction-code" placeholder="أدخل كود العملية" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">شحن الرصيد</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شريط التنقل السفلي -->
+        <div class="bottom-nav">
+            <div class="nav-item active" data-page="main">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </div>
+            <div class="nav-item" data-page="menu">
+                <i class="fas fa-utensils"></i>
+                <span>قائمة الطعام</span>
+            </div>
+            <div class="nav-item" data-page="orders">
+                <i class="fas fa-shopping-bag"></i>
+                <span>طلباتي</span>
+            </div>
+            <div class="nav-item" data-page="account">
+                <i class="fas fa-user"></i>
+                <span>حسابي</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

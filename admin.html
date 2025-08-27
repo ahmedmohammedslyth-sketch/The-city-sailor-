@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0077B6">
+    <title>مدينة البحار - لوحة التحكم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+    <!-- لوحة التحكم الإدارية -->
+    <div class="admin-panel">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo.png" alt="شعار مدينة البحار">
+                <h2>مدينة البحار</h2>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-home"></i> <span class="menu-text">لوحة التحكم</span></a></li>
+                
+                <li>
+                    <a href="#" data-section="orders" class="has-submenu">
+                        <i class="fas fa-shopping-bag"></i> 
+                        <span class="menu-text">الطلبات</span>
+                        <i class="fas fa-chevron-down menu-toggle"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" data-section="new-orders">الطلبات الجديدة</a></li>
+                        <li><a href="#" data-section="processing-orders">قيد المعالجة</a></li>
+                        <li><a href="#" data-section="completed-orders">الطلبات المكتملة</a></li>
+                        <li><a href="#" data-section="cancelled-orders">الطلبات الملغاة</a></li>
+                        <li><a href="#" data-section="returns">المرتجعات</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a href="#" data-section="menu" class="has-submenu">
+                        <i class="fas fa-utensils"></i> 
+                        <span class="menu-text">قائمة الطعام</span>
+                        <i class="fas fa-chevron-down menu-toggle"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" data-section="all-items">جميع الأصناف</a></li>
+                        <li><a href="#" data-section="seafood-items">أسماك مدينة البحار</a></li>
+                        <li><a href="#" data-section="falafel-items">فلافل مدينة البحار</a></li>
+                        <li><a href="#" data-section="cafeteria-items">كفتيريا مدينة البحار</a></li>
+                        <li><a href="#" data-section="add-item">إضافة صنف جديد</a></li>
+                        <li><a href="#" data-section="inventory">إدارة المخزون</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a href="#" data-section="offers" class="has-submenu">
+                        <i class="fas fa-percentage"></i> 
+                        <span class="menu-text">العروض والتخفيضات</span>
+                        <i class="fas fa-chevron-down menu-toggle"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" data-section="current-offers">العروض الحالية</a></li>
+                        <li><a href="#" data-section="add-offer">إضافة عرض جديد</a></li>
+                        <li><a href="#" data-section="coupons">كوبونات الخصم</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a href="#" data-section="users" class="has-submenu">
+                        <i class="fas fa-users"></i> 
+                        <span class="menu-text">المستخدمين</span>
+                        <i class="fas fa-chevron-down menu-toggle"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" data-section="customers">العملاء</a></li>
+                        <li><a href="#" data-section="admins">المديرون</a></li>
+                        <li><a href="#" data-section="add-admin">إضافة مدير</a></li>
+                        <li><a href="#" data-section="permissions">إدارة الصلاحيات</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a href="#" data-section="delivery" class="has-submenu">
+                        <i class="fas fa-truck"></i> 
+                        <span class="menu-text">نظام التوصيل</span>
+                        <i class="fas fa-chevron-down menu-toggle"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" data-section="delivery-areas">مناطق التوصيل</a></li>
+                        <li><a href="#" data-section="delivery-drivers">السائقون</a></li>
+                        <li><a href="#" data-section="delivery-settings">إعدادات التوصيل</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a href="#" data-section="reports" class="has-submenu">
+                        <i class="fas fa-chart-bar"></i> 
+                        <span class="menu-text">التقارير والإحصائيات</span>
+                        <i class="fas fa-chevron-down menu-toggle"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" data-section="sales-reports">تقارير المبيعات</a></li>
+                        <li><a href="#" data-section="customer-reports">تقارير العملاء</a></li>
+                        <li><a href="#" data-section="product-reports">تقارير المنتجات</a></li>
+                        <li><a href="#" data-section="financial-reports">تقارير مالية</a></li>
+                    </ul>
+                </li>
+                
+                <li>
+                    <a href="#" data-section="settings" class="has-submenu">
+                        <i class="fas fa-cog"></i> 
+                        <span class="menu-text">الإعدادات</span>
+                        <i class="fas fa-chevron-down menu-toggle"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" data-section="general-settings">الإعدادات العامة</a></li>
+                        <li><a href="#" data-section="payment-settings">إعدادات الدفع</a></li>
+                        <li><a href="#" data-section="notification-settings">إعدادات الإشعارات</a></li>
+                        <li><a href="#" data-section="branch-settings">إدارة الفروع</a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="#" id="logout-admin"><i class="fas fa-sign-out-alt"></i> <span class="menu-text">تسجيل الخروج</span></a></li>
+            </ul>
+        </div>
+        
+        <!-- المحتوى الرئيسي -->
+        <div class="admin-content">
+            <!-- شريط العنوان -->
+            <div class="admin-header">
+                <h1>لوحة تحكم مدينة البحار</h1>
+                <div class="user-info">
+                    <img src="assets/user-avatar.png" alt="صورة المدير">
+                    <div>
+                        <div id="admin-name">مدير النظام</div>
+                        <small id="admin-email">admin@madinaalbahar.com</small>
+                        <small>آخر دخول: <span id="last-login">2023-10-20 15:30:25</span></small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم لوحة التحكم -->
+            <div class="admin-section active" id="dashboard-section">
+                <button class="back-button" onclick="window.location.href='index.html'"><i class="fas fa-arrow-right"></i> العودة للتطبيق</button>
+                
+                <!-- البطاقات الإحصائية -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>158</h3>
+                            <p>طلبات جديدة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,254</h3>
+                            <p>عملاء نشطين</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>36</h3>
+                            <p>أصناف الطعام</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>5,420 ر.س</h3>
+                            <p>إجمالي الإيرادات</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الطلبات الحديثة -->
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h2>أحدث الطلبات</h2>
+                        <a href="#" class="btn btn-primary" data-section="orders">عرض الكل</a>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>العميل</th>
+                                <th>القسم</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1235</td>
+                                <td>أحمد محمد</td>
+                                <td>أسماك</td>
+                                <td>2023-10-20</td>
+                                <td>75 ر.س</td>
+                                <td><span class="status status-completed">مكتمل</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary">تفاصيل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1234</td>
+                                <td>سارة عبدالله</td>
+                                <td>فلافل</td>
+                                <td>2023-10-20</td>
+                                <td>45 ر.س</td>
+                                <td><span class="status status-processing">قيد التجهيز</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary">تفاصيل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1233</td>
+                                <td>خالد السعدي</td>
+                                <td>كفتيريا</td>
+                                <td>2023-10-19</td>
+                                <td>120 ر.س</td>
+                                <td><span class="status status-delivering">قيد التوصيل</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary">تفاصيل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- قسم إدارة الطلبات -->
+            <div class="admin-section" id="orders-section-admin">
+                <button class="back-button" onclick="showAdminSection('dashboard')"><i class="fas fa-arrow-right"></i> العودة</button>
+                
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h2>إدارة الطلبات</h2>
+                        <div class="filters">
+                            <div class="filter-group">
+                                <label>بحث:</label>
+                                <input type="text" placeholder="ابحث برقم الطلب أو اسم العميل">
+                            </div>
+                            <div class="filter-group">
+                                <label>القسم:</label>
+                                <select>
+                                    <option value="">جميع الأقسام</option>
+                                    <option value="seafood">أسماك مدينة البحار</option>
+                                    <option value="falafel">فلافل مدينة البحار</option>
+                                    <option value="cafeteria">كفتيريا مدينة البحار</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>الحالة:</label>
+                                <select>
+                                    <option value="">جميع الحالات</option>
+                                    <option value="new">جديد</option>
+                                    <option value="processing">قيد المعالجة</option>
+                                    <option value="completed">مكتمل</option>
+                                    <option value="cancelled">ملغى</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>التاريخ:</label>
+                                <input type="date">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>العميل</th>
+                                <th>القسم</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1250</td>
+                                <td>محمد أحمد</td>
+                                <td>أسماك</td>
+                                <td>2023-10-22</td>
+                                <td>85 ر.س</td>
+                                <td><span class="status status-new">جديد</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary">تفاصيل</button>
+                                        <button class="btn btn-primary" style="background: var(--success);">قبول</button>
+                                        <button class="btn btn-primary" style="background: var(--danger);">رفض</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1249</td>
+                                <td>فاطمة علي</td>
+                                <td>فلافل</td>
+                                <td>2023-10-22</td>
+                                <td>120 ر.س</td>
+                                <td><span class="status status-processing">قيد التجهيز</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary">تفاصيل</button>
+                                        <button class="btn btn-primary" style="background: var(--success);">تم التجهيز</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1248</td>
+                                <td>يوسف خالد</td>
+                                <td>كفتيريا</td>
+                                <td>2023-10-21</td>
+                                <td>65 ر.س</td>
+                                <td><span class="status status-delivering">قيد التوصيل</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary">تفاصيل</button>
+                                        <button class="btn btn-primary" style="background: var(--success);">تم التسليم</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- قسم إدارة قائمة الطعام -->
+            <div class="admin-section" id="menu-section-admin">
+                <button class="back-button" onclick="showAdminSection('dashboard')"><i class="fas fa-arrow-right"></i> العودة</button>
+                
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h2>إدارة قائمة الطعام</h2>
+                        <button class="btn btn-primary">إضافة صنف جديد</button>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>بحث:</label>
+                            <input type="text" placeholder="ابحث باسم الصنف">
+                        </div>
+                        <div class="filter-group">
+                            <label>القسم:</label>
+                            <select>
+                                <option value="">جميع الأقسام</option>
+                                <option value="seafood">أسماك مدينة البحار</option>
+                                <option value="falafel">فلافل مدينة البحار</option>
+                                <option value="cafeteria">كفتيريا مدينة البحار</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>الحالة:</label>
+                            <select>
+                                <option value="">جميع الحالات</option>
+                                <option value="available">متوفر</option>
+                                <option value="unavailable">غير متوفر</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="card-grid">
+                        <div class="card-item">
+                            <h3>سمك مشوي</h3>
+                            <p>سمك طازج مشوي على الفحم مع الأرز البحري</p>
+                            <p><strong>السعر:</strong> 35 ر.س</p>
+                            <p><strong>القسم:</strong> أسماك مدينة البحار</p>
+                            <p><span class="status status-completed">متوفر</span></p>
+                            <div class="action-buttons" style="margin-top: 15px;">
+                                <button class="btn btn-primary">تعديل</button>
+                                <button class="btn btn-primary" style="background: var(--danger);">إخفاء</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card-item">
+                            <h3>فلافل عائلية</h3>
+                            <p>20 قطعة فلافل مع الخبز والسلطات</p>
+                            <p><strong>السعر:</strong> 25 ر.س</p>
+                            <p><strong>القسم:</strong> فلافل مدينة البحار</p>
+                            <p><span class="status status-completed">متوفر</span></p>
+                            <div class="action-buttons" style="margin-top: 15px;">
+                                <button class="btn btn-primary">تعديل</button>
+                                <button class="btn btn-primary" style="background: var(--danger);">إخفاء</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card-item">
+                            <h3>برجر بحري</h3>
+                            <p>برجر سمك مع الخضار والصلصة الخاصة</p>
+                            <p><strong>السعر:</strong> 20 ر.س</p>
+                            <p><strong>القسم:</strong> كفتيريا مدينة البحار</p>
+                            <p><span class="status status-cancelled">غير متوفر</span></p>
+                            <div class="action-buttons" style="margin-top: 15px;">
+                                <button class="btn btn-primary">تعديل</button>
+                                <button class="btn btn-primary" style="background: var(--success);">تفعيل</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم إدارة المستخدمين والصلاحيات -->
+            <div class="admin-section" id="users-section-admin">
+                <button class="back-button" onclick="showAdminSection('dashboard')"><i class="fas fa-arrow-right"></i> العودة</button>
+                
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h2>إدارة المستخدمين والصلاحيات</h2>
+                        <button class="btn btn-primary" id="show-add-admin">إضافة مدير جديد</button>
+                    </div>
+                    
+                    <div class="admin-card" id="add-admin-form" style="display: none;">
+                        <h3>إضافة مدير جديد</h3>
+                        <form id="new-admin-form">
+                            <div class="form-group">
+                                <label for="admin-name">اسم المدير</label>
+                                <input type="text" class="form-input" id="new-admin-name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="admin-email">البريد الإلكتروني</label>
+                                <input type="email" class="form-input" id="new-admin-email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="admin-password">كلمة المرور</label>
+                                <input type="password" class="form-input" id="new-admin-password" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="admin-role">الدور/الصلاحية</label>
+                                <select class="form-input" id="new-admin-role">
+                                    <option value="super_admin">مدير عام (صلاحيات كاملة)</option>
+                                    <option value="content_admin">مدير محتوى</option>
+                                    <option value="orders_admin">مدير الطلبات</option>
+                                    <option value="reports_admin">مدير التقارير</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">إضافة المدير</button>
+                        </form>
+                    </div>
+                    
+                    <h3>المديرون الحاليون</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>الدور</th>
+                                <th>آخر دخول</th>
+                                <th>حالة الحساب</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admins-list">
+                            <tr>
+                                <td>مدير النظام</td>
+                                <td>admin@madinaalbahar.com</td>
+                                <td>مدير عام</td>
+                                <td>2023-10-20 15:30:25</td>
+                                <td><span class="status status-completed">نشط</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary">تعديل</button>
+                                        <button class="btn btn-primary" style="background: var(--danger);">حذف</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>بسام</td>
+                                <td>bassam@madinaalbahar.com</td>
+                                <td>مدير محتوى</td>
+                                <td>2023-10-19 10:15:42</td>
+                                <td><span class="status status-completed">نشط</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary">تعديل</button>
+                                        <button class="btn btn-primary" style="background: var(--danger);">حذف</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>يحيى</td>
+                                <td>yahya@madinaalbahar.com</td>
+                                <td>مدير الطلبات</td>
+                                <td>2023-10-18 14:20:35</td>
+                                <td><span class="status status-cancelled">غير نشط</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary">تعديل</button>
+                                        <button class="btn btn-primary" style="background: var(--success);">تفعيل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
